@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:taskflow-test;DB_CLOSE_DELAY=-1;MODE=MySQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    defer-datasource-initialization: true
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+taskflow:
+  environment: Test
+  max-tasks: 100
+  security:
+    jwt:
+      secret: dGFza2Zsb3ctYXBpLXN1cGVyLXNlY3JldC1rZXktMjAyNi1qd3Qtc2lnbmluZw==
+      expiration-ms: 28800000
+      issuer: taskflow-api
+    bootstrap-user:
+      enabled: true
+      username: admin
+      password: admin123
+      role: ADMIN
+    cors:
+      allowed-origins: http://localhost:3000,http://localhost:5173
+      allowed-methods: GET,POST,PUT,PATCH,DELETE,OPTIONS
+      allowed-headers: Authorization,Content-Type,X-Requested-With
+      exposed-headers: Authorization,Location
+      allow-credentials: true
+      max-age: 3600
