@@ -11,6 +11,7 @@ spring:
     password: ${TASKFLOW_DB_PASSWORD:1234}
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
     hibernate:
       ddl-auto: update
     show-sql: true
