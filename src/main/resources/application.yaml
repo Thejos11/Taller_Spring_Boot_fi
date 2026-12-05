@@ -1,0 +1,55 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: TaskFlow API
+  datasource:
+    url: "${TASKFLOW_DB_URL:jdbc:mysql://localhost:3306/taskflow?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${TASKFLOW_DB_USERNAME:root}
+    password: ${TASKFLOW_DB_PASSWORD:1234}
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    defer-datasource-initialization: true
+    properties:
+      hibernate:
+        format_sql: true
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+taskflow:
+  environment: ${TASKFLOW_ENVIRONMENT:Desarrollo Local (MySQL)}
+  max-tasks: ${TASKFLOW_MAX_TASKS:100}
+  security:
+    jwt:
+      # Clave Base64 de al menos 256 bits. En producción usar la variable TASKFLOW_JWT_SECRET.
+      secret: ${TASKFLOW_JWT_SECRET:dGFza2Zsb3ctYXBpLXN1cGVyLXNlY3JldC1rZXktMjAyNi1qd3Qtc2lnbmluZw==}
+      expiration-ms: ${TASKFLOW_JWT_EXPIRATION_MS:28800000}
+      issuer: ${TASKFLOW_JWT_ISSUER:taskflow-api}
+    bootstrap-user:
+      enabled: ${TASKFLOW_BOOTSTRAP_USER_ENABLED:true}
+      username: ${TASKFLOW_BOOTSTRAP_USERNAME:admin}
+      password: ${TASKFLOW_BOOTSTRAP_PASSWORD:admin123}
+      role: ${TASKFLOW_BOOTSTRAP_ROLE:ADMIN}
+    cors:
+      # Orígenes exactos del frontend. Nunca se usa "*" en producción.
+      allowed-origins: ${TASKFLOW_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
+      allowed-methods: ${TASKFLOW_CORS_ALLOWED_METHODS:GET,POST,PUT,PATCH,DELETE,OPTIONS}
+      allowed-headers: ${TASKFLOW_CORS_ALLOWED_HEADERS:Authorization,Content-Type,X-Requested-With}
+      exposed-headers: ${TASKFLOW_CORS_EXPOSED_HEADERS:Authorization,Location}
+      allow-credentials: ${TASKFLOW_CORS_ALLOW_CREDENTIALS:true}
+      max-age: ${TASKFLOW_CORS_MAX_AGE:3600}
