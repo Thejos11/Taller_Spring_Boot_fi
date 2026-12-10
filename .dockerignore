@@ -1,0 +1,15 @@
+target/
+.git/
+.gitignore
+.gitattributes
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+.env.*
+.mvn/
+mvnw
+mvnw.cmd
+README.md
+6.1_*.md
